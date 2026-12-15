@@ -1,0 +1,14 @@
+{
+    "name": "upjv/remise-deuxieme-session",
+    "description": "Calcul de remise de 10 % - Qualite de code, deuxieme session",
+    "type": "project",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "classmap": ["src/"]
+    }
+}
