@@ -1,13 +1,14 @@
 <?php
 
+require_once __DIR__ . '/../src/Remise.php';
+
 $saisie = $_POST['montant'] ?? '';
 
-if (is_numeric($saisie)) {
+if (is_numeric($saisie) && (float) $saisie >= 0) {
     $montant = (float) $saisie;
-    $remise = $montant * 0.10;
-    $message = 'La remise de 10 % sur ' . $montant . ' est de ' . round($remise, 2) . '.';
+    $message = 'La remise de 10 % sur ' . $montant . ' est de ' . (new Remise())->calcul($montant) . '.';
 } else {
-    $message = 'Erreur : veuillez saisir un nombre.';
+    $message = 'Erreur : veuillez saisir un nombre positif.';
 }
 ?>
 <!DOCTYPE html>
